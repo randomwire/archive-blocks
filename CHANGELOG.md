@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.2 - 2026-12-05
+
+- Updated the bundled Plugin Update Checker library to 6.0 (newer Markdown parser for release notes, a security precaution).
+- Tested with WordPress 7.1.
+- Packaging uses the current shared build script.
+
 ## 1.8.1 - 2026-05-30
 
 - Added GitHub-based automatic updates via Plugin Update Checker
