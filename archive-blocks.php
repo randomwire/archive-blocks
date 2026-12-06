@@ -3,7 +3,7 @@
  * Plugin Name:       Archive Blocks
  * Plugin URI:        https://github.com/randomwire/archive-blocks
  * Description:       Gutenberg blocks for displaying post archives in a simple format.
- * Version:           1.8.2
+ * Version:           1.9.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            David Gilbert
@@ -43,60 +43,24 @@ function archive_blocks_plugin_row_meta( $links, $file ) {
 add_filter( 'plugin_row_meta', 'archive_blocks_plugin_row_meta', 10, 2 );
 
 /**
- * Register rewrite rule for the /random permalink.
+ * One-time clean-up for the /random permalink removed in 1.9.0.
+ *
+ * WordPress 7.2 ships its own /random/ redirect, so this plugin no longer
+ * registers one. Versions 1.8.x stored a '^random/?$' rewrite rule in the
+ * database, and plugin updates don't run activation hooks, so without this the
+ * stale rule would keep catching /random/ and send visitors to the homepage.
+ * Flushes only while the old rule is still stored, so it runs once per site.
+ * Late priority so core's rules are registered before they are regenerated.
+ * Safe to remove in 2.0.
  */
-function archive_blocks_random_post_rewrite() {
-    add_rewrite_rule( '^random/?$', 'index.php?archive_blocks_random=1', 'top' );
-}
-add_action( 'init', 'archive_blocks_random_post_rewrite' );
-
-/**
- * Register the custom query var so WordPress doesn't strip it.
- */
-function archive_blocks_random_query_vars( $vars ) {
-    $vars[] = 'archive_blocks_random';
-    return $vars;
-}
-add_filter( 'query_vars', 'archive_blocks_random_query_vars' );
-
-/**
- * Handle the /random redirect — pick a random published post and 302 to it.
- */
-function archive_blocks_random_post_redirect() {
-    if ( ! get_query_var( 'archive_blocks_random' ) ) {
-        return;
-    }
-
-    $posts = get_posts( array(
-        'post_type'      => 'post',
-        'post_status'    => 'publish',
-        'posts_per_page' => 1,
-        'orderby'        => 'rand',
-    ) );
-
-    if ( ! empty( $posts ) ) {
-        wp_redirect( get_permalink( $posts[0] ), 302 );
-        exit;
+function archive_blocks_flush_legacy_random_rule() {
+    $rules = get_option( 'rewrite_rules' );
+    if ( is_array( $rules ) && isset( $rules['^random/?$'] )
+        && false !== strpos( $rules['^random/?$'], 'archive_blocks_random' ) ) {
+        flush_rewrite_rules( false );
     }
 }
-add_action( 'template_redirect', 'archive_blocks_random_post_redirect' );
-
-/**
- * Flush rewrite rules on plugin activation.
- */
-function archive_blocks_activate() {
-    archive_blocks_random_post_rewrite();
-    flush_rewrite_rules();
-}
-register_activation_hook( __FILE__, 'archive_blocks_activate' );
-
-/**
- * Flush rewrite rules on plugin deactivation.
- */
-function archive_blocks_deactivate() {
-    flush_rewrite_rules();
-}
-register_deactivation_hook( __FILE__, 'archive_blocks_deactivate' );
+add_action( 'init', 'archive_blocks_flush_legacy_random_rule', 99 );
 
 /**
  * Get archive data with caching.
