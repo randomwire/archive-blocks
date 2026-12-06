@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.0 - Unreleased
+
+- Removed the `/random` permalink. WordPress 7.2 includes a built-in `/random/` redirect that does the same job. On WordPress versions before 7.2, `/random` no longer works.
+- The old `/random` rewrite rule is cleared automatically after updating (plugin updates don't run activation hooks).
+- Tested with WordPress 7.2.
+
 ## 1.8.2 - 2026-12-05
 
 - Updated the bundled Plugin Update Checker library to 6.0 (newer Markdown parser for release notes, a security precaution).

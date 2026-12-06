@@ -15,7 +15,7 @@ This is a WordPress Gutenberg block plugin providing archive and discovery block
 
 ### Plugin Entry Point
 
-- **archive-blocks.php** — Registers all blocks in `archive_blocks_init()`, provides shared helper functions with caching (`archive_blocks_get_data()`, `archive_blocks_get_yearly_counts()`, `archive_blocks_get_popular_terms()`, `archive_blocks_get_popular_posts()`), and registers the `/random` permalink redirect.
+- **archive-blocks.php** — Registers all blocks in `archive_blocks_init()`, provides shared helper functions with caching (`archive_blocks_get_data()`, `archive_blocks_get_yearly_counts()`, `archive_blocks_get_popular_terms()`, `archive_blocks_get_popular_posts()`), and a one-time clean-up of the rewrite rule left by the `/random` permalink removed in 1.9.0.
 - **src/index.js** — Imports all block modules for the editor build.
 
 ### Blocks
@@ -28,9 +28,9 @@ This is a WordPress Gutenberg block plugin providing archive and discovery block
 | Category Nav Buttons | `archive-blocks/category-nav-buttons` | Navigation buttons for category filtering |
 | Popular Posts | `archive-blocks/popular-posts` | Top posts by views from Jetpack Stats (`stats_get_csv()`) |
 
-### Random Post Permalink
+### Random Post Permalink (removed in 1.9.0)
 
-The plugin registers a `/random` rewrite rule that 302-redirects to a random published post. This uses `add_rewrite_rule()` on `init`, a custom query var (`archive_blocks_random`), and a `template_redirect` handler. Rewrite rules are flushed on plugin activation/deactivation via `register_activation_hook` / `register_deactivation_hook`.
+Versions 1.8.x registered a `/random` rewrite rule. It was removed in 1.9.0 in favour of WordPress 7.2's built-in `/random/` redirect. `archive_blocks_flush_legacy_random_rule()` (on `init`, priority 99) flushes rewrite rules once if the old `^random/?$` → `archive_blocks_random` rule is still stored, because plugin updates don't run activation hooks. It can be deleted in 2.0. The blocks' own random options (Popular Posts "Random" order, On This Day's random pick) are unrelated and stay.
 
 ### Common Patterns
 
