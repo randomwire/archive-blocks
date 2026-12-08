@@ -10,7 +10,7 @@ Gutenberg blocks for displaying post archives in a simple format.
 - **Category Nav Buttons** - Display categories as filter buttons linking to archive pages
 - **Popular Posts** - Display top posts by views using Jetpack Stats data
 
-The plugin also registers a `/random` permalink that 302-redirects to a random published post.
+Earlier versions (1.8.x) also provided a `/random` permalink. It was removed in 1.9.0 because WordPress 7.2 has a built-in `/random/` redirect.
 
 ## Requirements
 

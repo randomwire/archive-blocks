@@ -3,9 +3,9 @@ Contributors: randomwire
 Donate link: https://ko-fi.com/randomwire
 Tags: gutenberg, blocks, archives, posts
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.8.2
+Stable tag: 1.9.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,8 +20,6 @@ Archive Blocks provides custom Gutenberg blocks for displaying your content arch
 * **Popular Terms** - Display your most-used categories or tags
 * **Category Nav Buttons** - Display categories as filter buttons linking to archive pages
 * **Popular Posts** - Display top posts by views using Jetpack Stats data
-
-The plugin also provides a `/random` permalink that redirects to a random published post.
 
 All blocks are lightweight, accessible, and follow WordPress coding standards.
 
@@ -48,6 +46,11 @@ Yes, blocks output semantic HTML with CSS classes for easy customization.
 3. Popular Terms block showing categories
 
 == Changelog ==
+
+= 1.9.0 =
+* Removed the `/random` permalink. WordPress 7.2 includes a built-in `/random/` redirect that does the same job. On WordPress versions before 7.2, `/random` no longer works.
+* The old `/random` rewrite rule is cleared automatically after updating.
+* Tested with WordPress 7.2.
 
 = 1.8.2 =
 * Updated the bundled Plugin Update Checker library to 6.0 (newer Markdown parser for release notes, a security precaution).
@@ -79,6 +82,9 @@ Yes, blocks output semantic HTML with CSS classes for easy customization.
 * Translation ready
 
 == Upgrade Notice ==
+
+= 1.9.0 =
+The /random permalink has moved into WordPress itself (7.2+). Update WordPress to 7.2 before this version to keep /random working.
 
 = 1.8.1 =
 Plugin now updates itself directly from GitHub releases.
